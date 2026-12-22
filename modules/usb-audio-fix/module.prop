@@ -1,0 +1,6 @@
+id=coloros_usb_audio_fix
+name=ColorOS 17 USB Audio Policy Fix (Bug 1)
+version=v1.0
+versionCode=1
+author=billytandi
+description=Restores USB_DEVICE/USB_HEADSET devicePorts, routes, and xi:include in the primary audio policy and expands usb_audio_policy_configuration.xml (44.1/48 kHz, 16/24-bit) via reversible bind-mounts for Type-C DAC adapters.

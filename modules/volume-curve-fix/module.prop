@@ -1,0 +1,6 @@
+id=coloros_volume_curve_fix
+name=ColorOS 17 Volume Curve Fix (Bug 3)
+version=v1.3
+versionCode=4
+author=billytandi
+description=Linear-feel STREAM_MUSIC curve (50% = -7.5 dB, 1% = -36 dB) plus CS35L41 speaker Digital PCM Volume 841 (+3 dB) via reversible bind-mounts of default_volume_tables.xml and mixer_gains.xml.

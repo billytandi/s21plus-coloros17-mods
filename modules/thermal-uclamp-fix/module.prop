@@ -1,0 +1,6 @@
+id=coloros_thermal_uclamp_fix
+name=ColorOS Exynos 2100 Thermal & Uclamp Fix
+version=v1.0
+versionCode=1
+author=billytandi
+description=Normalizes sched_util_clamp_min (1024 -> 0) and sched_util_clamp_min_rt_default (1024 -> 128) so Cortex-X1/CPU/MIF are not pinned to peak frequencies at idle or during 4K60 recording, without disabling kernel thermal protection.

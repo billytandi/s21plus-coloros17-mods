@@ -1,0 +1,6 @@
+id=coloros_camera_60fps_fix
+name=ColorOS 17 Camera 60fps Unlock (4K60 + 1080p60)
+version=v1.1
+versionCode=2
+author=billytandi
+description=Unlocks 4K 60fps and 1080p 60fps on rear_main and rear_wide (SM-G996B / Exynos 2100) via a patched libexynoscamera3.so and OplusCamera config/protobuf payloads. Reversible: disable module and reboot.

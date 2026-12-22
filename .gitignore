@@ -1,0 +1,47 @@
+# Proprietary / binary payloads — never commit device blobs
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.so
+*.ko
+*.img
+*.bin
+*.bak
+*.dex
+*.odex
+*.vdex
+*.oat
+*.lz4
+*.tar
+*.tar.gz
+*.zip
+
+# Local backups, dumps, and logs
+backup/
+orig/
+cfgpatch/
+dumps/
+logs/
+*.log
+*.dmp
+dumpsys_*.txt
+logcat_*.txt
+dmesg_*.txt
+mountinfo_*.txt
+getprop_*.txt
+
+# Build outputs
+build/
+dist/
+__pycache__/
+*.pyc
+*.class
+
+# Local environment
+.env
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+id=coloros_camera_audio_fix
+name=ColorOS 17 Camera Audio Fix (t2s)
+version=v1.1
+versionCode=2
+author=billy (AI assisted)
+description=Fixes ColorOS 17 video recording audio on Galaxy S21+ (Exynos 2100): bind-mounts patched OplusCamera.apk (bypass OCAM mic-type-15), liboplusmediaplayerservice.so (bypass OZO setParameters -22), and audio.primary.exynos2100.so (Thumb-16 patch: camcorder 24-bit 4-ch -> PCM 16-bit 2-ch, 48 kHz stereo). Reversible: disable module and reboot.
