@@ -42,6 +42,21 @@ Every fix is **non-destructive**: instead of editing `/vendor`, `/odm`, `/system
 
 ---
 
+## Final Documentation & Archive Manifest
+
+All research notes and final project documentation are published (sanitized: no ADB serial, no local machine paths, no private project references):
+
+- **[Research & Final Documentation Index](docs/RESEARCH_INDEX.md)** — entry point for all documents.
+- **[Final Technical Handover](docs/HANDOVER_FINAL.md)** — complete state of every module, checksums, reboot verification checklist, Bug 1–5 findings, Debloat CN, Screen Recorder Fix, restore guide, and final archive details (20 Dec 2026 audit + 22 Dec 2026 update).
+- **[Final Status Report](docs/STATUS_FINAL.md)** — closure table, corrections of stale claims, honest limitations.
+- **[Historical Handover (pre-fix)](docs/HISTORY_HANDOVER_2026-12-20_PRE_FIX.md)** — provenance snapshot.
+- **[Original Bug Research Notes](docs/research/)** — 8 sanitized lab documents: USB audio, flash brightness, volume curve, telephoto EIS, thermal 4K60, camera 4K60, and Screen Recorder investigation.
+- **[Backup Manifest & Restore Guide](backup-manifest/README.md)** — contents of the final local archive, `SHA256SUMS.txt`, tar/sdcard manifests, the 59 disabled packages, and step-by-step restore procedure.
+
+> **Raw backup archive:** the 233 MiB local archive is **not hosted here** because it contains proprietary OEM binaries (`.apk`/`.so`). The `backup-manifest/` folder publishes checksums, manifests, and restore instructions so anyone with a legally obtained matching ROM/device can reproduce and verify it.
+
+---
+
 ## Reversible Architecture
 
 No partition is ever written permanently. KernelSU runs module scripts at boot, and patched files are bind-mounted into the **global mount namespace** (`su -mm`) so system services such as `cameraserver`, `audioserver`, `surfaceflinger`, and `vendor.samsung.hardware.camera.provider@4.0-service_64` see them.
@@ -100,6 +115,12 @@ s21plus-coloros17-mods/
 │       ├── README.md
 │       ├── res/
 │       └── src/com/billy/torchlevel/
+├── backup-manifest/                  # public manifest for the final local backup (no OEM binaries)
+│   ├── README.md
+│   ├── SHA256SUMS.txt
+│   ├── disabled_packages_final.txt
+│   ├── kernelsu_modules_final.manifest.txt
+│   └── sdcard_backup.manifest.txt
 ├── debloat-cn/                       # script-only CN debloat (30 -> 59 disabled)
 │   ├── README.md
 │   ├── targets.txt
@@ -112,7 +133,20 @@ s21plus-coloros17-mods/
 │   ├── AUDIO_HAL_PATCHING.md
 │   ├── CAMERA_60FPS_PROTOBUF.md
 │   ├── FIELD_BUGS_RESEARCH.md
-│   └── SCREEN_RECORDER_RESEARCH.md
+│   ├── HANDOVER_FINAL.md             # final technical handover
+│   ├── HISTORY_HANDOVER_2026-12-20_PRE_FIX.md
+│   ├── RESEARCH_INDEX.md             # index of final & research docs
+│   ├── STATUS_FINAL.md               # final status report
+│   ├── SCREEN_RECORDER_RESEARCH.md
+│   └── research/                     # sanitized original bug research notes (8 docs)
+│       ├── BUG1_USB_AUDIO.md
+│       ├── BUG2_FLASH_BRIGHTNESS.md
+│       ├── BUG2_FLASH_BRIGHTNESS_BLUEPRINT.md
+│       ├── BUG3_VOLUME_CURVE.md
+│       ├── BUG4_TELEPHOTO_EIS.md
+│       ├── BUG5_THERMAL_4K60.md
+│       ├── CAMERA_4K60.md
+│       └── SCREEN_RECORDER_INVESTIGATION.md
 ├── modules/
 │   ├── camera-audio-fix/             # coloros_camera_audio_fix v1.1
 │   │   ├── module.prop
