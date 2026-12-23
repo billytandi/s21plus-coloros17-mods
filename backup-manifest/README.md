@@ -1,8 +1,17 @@
 # Backup Manifest — ColorOS 17 Final Archive (SM-G996B / t2s)
 
-Private local archive of the final capture of the Galaxy S21+ 5G running ColorOS 17.0.1 (Android 17) + KernelSU Next, taken on **23 Dec 2026** (UTC+7). This folder publishes the **manifests, checksums, package list, and restore procedure** only.
+Final backup archive of the Galaxy S21+ 5G running ColorOS 17.0.1 (Android 17) + KernelSU Next, captured on **23 Dec 2026** (UTC+7). This folder publishes the **manifests, checksums, package list, and restore procedure**; the raw archive is attached to the [**GitHub Release `final-archive-2026-12-23`**](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23).
 
-> **Why no raw archive is hosted:** the 233 MiB local archive contains proprietary OEM binaries (`OplusCamera_patched.apk`, `audio.primary.exynos2100.so`, `liboplusmediaplayerservice.so`, `libexynoscamera3.so`, `liboplus...`, vendor `.so` files, etc.). In line with the repo's proprietary notice and security audit, **no OEM `.apk`, `.so`, `.ko`, `.jks`, or firmware images are committed to GitHub**. Use your own legally obtained device/ROM files and the scripts in this repository to generate patched payloads. The manifests here let anyone verify a local archive and understand exactly what was backed up.
+> **Raw archive download (GitHub Release):** the 233 MiB archive contains proprietary OEM binaries (`OplusCamera_patched.apk`, `audio.primary.exynos2100.so`, `liboplusmediaplayerservice.so`, `libexynoscamera3.so`, vendor `.so` files, etc.). It is **not committed to git** (GitHub's 100 MiB per-file limit and to keep the repo clone small) but is hosted as Release assets (up to 2 GiB per file):
+>
+> | Release asset | Size | SHA-256 |
+> |---|---|---|
+> | [`kernelsu_modules_final.tar.gz`](https://github.com/billytandi/s21plus-coloros17-mods/releases/download/final-archive-2026-12-23/kernelsu_modules_final.tar.gz) | 244,055,331 bytes | `cb2cfa4c8fd7213bb43cee038bb7e7bdaa92c4c354a577738fa8499972851104` |
+> | [`sdcard_backup_final.tar.gz`](https://github.com/billytandi/s21plus-coloros17-mods/releases/download/final-archive-2026-12-23/sdcard_backup_final.tar.gz) | 5,593,796 bytes | `6e632c97499d75f63a246f68936ca3defcb42db5b1db583a808f4b46e4ad7d2b` |
+> | [`SHA256SUMS.txt`](https://github.com/billytandi/s21plus-coloros17-mods/releases/download/final-archive-2026-12-23/SHA256SUMS.txt) | 4,049 bytes | — |
+> | [`disabled_packages_final.txt`](https://github.com/billytandi/s21plus-coloros17-mods/releases/download/final-archive-2026-12-23/disabled_packages_final.txt) | 1,841 bytes | — |
+>
+> The archive assets contain OEM binaries — use them only with your own device and legally obtained ROM files, and do not redistribute them separately.
 
 ---
 
@@ -29,15 +38,33 @@ See full manifests: [`kernelsu_modules_final.manifest.txt`](kernelsu_modules_fin
 
 ---
 
-## 2. Verify a Local Archive
+## 2. Download & Verify the Raw Archive
 
-From the directory containing the archive (`backup/coloros17_final_archive/` with `SHA256SUMS.txt`):
+Download the assets from the [Release `final-archive-2026-12-23`](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23) into one folder. Without a browser:
+
+```bash
+BASE=https://github.com/billytandi/s21plus-coloros17-mods/releases/download/final-archive-2026-12-23
+curl -L -O "$BASE/kernelsu_modules_final.tar.gz"
+curl -L -O "$BASE/sdcard_backup_final.tar.gz"
+curl -L -O "$BASE/SHA256SUMS.txt"
+curl -L -O "$BASE/disabled_packages_final.txt"
+
+# Verify tarballs (expected hashes in release-assets.sha256.txt):
+sha256sum kernelsu_modules_final.tar.gz sdcard_backup_final.tar.gz
+
+# Extract the sdcard bundle so the layout matches SHA256SUMS.txt:
+tar -xzf sdcard_backup_final.tar.gz
+```
+
+On Windows (PowerShell): `curl.exe -L -O "<asset-url>"` or download from the release page, then `Get-FileHash -Algorithm SHA256 kernelsu_modules_final.tar.gz`.
+
+From the directory containing `sdcard_backup/` and `SHA256SUMS.txt`:
 
 ```bash
 sha256sum -c SHA256SUMS.txt
 ```
 
-Expected: 31 lines `OK` — 2 root files (`disabled_packages_final.txt`, `kernelsu_modules_final.tar.gz`) + 29 `sdcard_backup/` files. The 5 per-module `SHA256SUMS.txt` files inside `sdcard_backup/` are not listed because the archive generator excludes every file named `SHA256SUMS.txt`.
+Expected: 31 lines `OK` — 2 root files (`disabled_packages_final.txt`, `kernelsu_modules_final.tar.gz`) + 29 `sdcard_backup/` files. The 5 per-module `SHA256SUMS.txt` files inside `sdcard_backup/` are not listed because the archive generator excludes every file named `SHA256SUMS.txt`. Asset-level hashes: [`release-assets.sha256.txt`](release-assets.sha256.txt).
 
 Or PowerShell on Windows:
 
@@ -57,7 +84,7 @@ Compare the published `SHA256SUMS.txt` in this folder with your local copy; they
 
 > **Warning:** the archive contains patched device/ROM-specific binaries. Restoring it onto a different ROM build or model can bootloop or break camera/audio. Only restore on the matching SM-G996B / t2s ColorOS 17.0.1 port (PJZ110-based) and keep a stock backup.
 
-1. **Verify archive** with `sha256sum -c SHA256SUMS.txt` (above).
+1. **Download & verify archive** from the Release (section 2 above): extract `sdcard_backup_final.tar.gz` and run `sha256sum -c SHA256SUMS.txt`.
 2. **Restore modules** (preserves layout/permissions from tar; run in global namespace):
    ```bash
    adb push kernelsu_modules_final.tar.gz /data/local/tmp/
@@ -78,4 +105,5 @@ Compare the published `SHA256SUMS.txt` in this folder with your local copy; they
 - Module source & scripts: [`modules/`](../modules/)
 - Research & final reports: [`docs/HANDOVER_FINAL.md`](../docs/HANDOVER_FINAL.md), [`docs/STATUS_FINAL.md`](../docs/STATUS_FINAL.md), [`docs/research/`](../docs/research/)
 - Debloat scripts & lists: [`debloat-cn/`](../debloat-cn/)
-- Backup verification data: this folder (`SHA256SUMS.txt`, manifests, `disabled_packages_final.txt`).
+- Backup verification data: this folder (`SHA256SUMS.txt`, manifests, `disabled_packages_final.txt`, `release-assets.sha256.txt`).
+- Raw archive assets: [Release `final-archive-2026-12-23`](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23).

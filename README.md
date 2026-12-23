@@ -53,7 +53,7 @@ All research notes and final project documentation are published (sanitized: no 
 - **[Original Bug Research Notes](docs/research/)** — 8 sanitized lab documents: USB audio, flash brightness, volume curve, telephoto EIS, thermal 4K60, camera 4K60, and Screen Recorder investigation.
 - **[Backup Manifest & Restore Guide](backup-manifest/README.md)** — contents of the final local archive, `SHA256SUMS.txt`, tar/sdcard manifests, the 59 disabled packages, and step-by-step restore procedure.
 
-> **Raw backup archive:** the 233 MiB local archive is **not hosted here** because it contains proprietary OEM binaries (`.apk`/`.so`). The `backup-manifest/` folder publishes checksums, manifests, and restore instructions so anyone with a legally obtained matching ROM/device can reproduce and verify it.
+> **Raw backup archive:** the full 233 MiB archive (OEM `.apk`/`.so` included) is hosted in [**Release `final-archive-2026-12-23`**](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23) — `kernelsu_modules_final.tar.gz` (244,055,331 bytes), `sdcard_backup_final.tar.gz` (5,593,796 bytes), `SHA256SUMS.txt`, and `disabled_packages_final.txt`. It is distributed as Release assets instead of a git commit because GitHub rejects git files over 100 MiB. Verify hashes and follow the restore steps in [`backup-manifest/README.md`](backup-manifest/README.md).
 
 ---
 
@@ -115,9 +115,10 @@ s21plus-coloros17-mods/
 │       ├── README.md
 │       ├── res/
 │       └── src/com/billy/torchlevel/
-├── backup-manifest/                  # public manifest for the final local backup (no OEM binaries)
+├── backup-manifest/                  # manifests & checksums; raw assets in Release final-archive-2026-12-23
 │   ├── README.md
 │   ├── SHA256SUMS.txt
+│   ├── release-assets.sha256.txt
 │   ├── disabled_packages_final.txt
 │   ├── kernelsu_modules_final.manifest.txt
 │   └── sdcard_backup.manifest.txt

@@ -10,7 +10,7 @@ Final closure documentation for the ColorOS 17.0.1 port on Galaxy S21+ 5G (`SM-G
 | [`STATUS_FINAL.md`](STATUS_FINAL.md) | Final status report: closure table, corrections of stale claims, honest limitations, restore/archive summary. |
 | [`HISTORY_HANDOVER_2026-12-20_PRE_FIX.md`](HISTORY_HANDOVER_2026-12-20_PRE_FIX.md) | Historical handover snapshot before the final fixes (kept for provenance). |
 | [`SCREEN_RECORDER_RESEARCH.md`](SCREEN_RECORDER_RESEARCH.md) | Screen Recorder root cause, metrics, module, HWC VDS limitation, App Drawer blur limitation (`backgroundBlurRadius=180`: 35.4% duplicate frames, 1.04 s peak stall), pending reboot verification. |
-| [`backup-manifest/README.md`](../backup-manifest/README.md) | Final local backup archive contents, verification checksums, manifests, restore procedure, and why raw OEM binaries are not committed. |
+| [`backup-manifest/README.md`](../backup-manifest/README.md) | Final backup archive contents, verification checksums, manifests, restore procedure, and raw archive download from Release [`final-archive-2026-12-23`](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23). |
 
 ## Original Bug Research Notes (`docs/research/`)
 

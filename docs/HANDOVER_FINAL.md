@@ -434,7 +434,7 @@ Uji reboot penuh dilakukan lewat `adb -s <DEVICE_SERIAL> reboot` → tunggu `sys
 - **Catatan:** Flash firmware stock menghapus data internal & root/KernelSU; backup data pribadi + `efs_backup.tar` dulu. Jangan relock bootloader selama masih ada ROM/kernel kustom.
 
 ### 8.2 Arsip Final PC (`backup/coloros17_final_archive/`)
-- **Lokasi:** `backup/coloros17_final_archive/` di workspace lokal proyek. Arsip mentah berisi biner OEM (`.apk`/`.so`) sehingga **tidak di-commit**; lihat [`backup-manifest/`](../backup-manifest/README.md) untuk manifes, checksum, dan prosedur restore.
+- **Lokasi:** `backup/coloros17_final_archive/` di workspace lokal proyek, dan **asset GitHub Release** [`final-archive-2026-12-23`](https://github.com/billytandi/s21plus-coloros17-mods/releases/tag/final-archive-2026-12-23) (`kernelsu_modules_final.tar.gz` + `sdcard_backup_final.tar.gz`). Arsip mentah tidak di-commit ke git (batas 100 MiB/file & berisi biner OEM); lihat [`backup-manifest/`](../backup-manifest/README.md) untuk manifes, checksum, dan prosedur restore.
 - **Isi:**
   - `kernelsu_modules_final.tar.gz` — **244.055.331 byte (~233 MiB)**, tar seluruh `/data/adb/modules/` (7 modul aktif: `coloros_camera_audio_fix`, `coloros_camera_60fps_fix`, `coloros_quickshare_fix`, `coloros_screenrecord_fix`, `coloros_thermal_uclamp_fix`, `coloros_usb_audio_fix`, `coloros_volume_curve_fix`) termasuk `.so`, APK patch, dan script (mode/struktur asli).
   - `sdcard_backup/` — 34 file dari `/sdcard/Documents/backup/` (60fps, thermal, torch tile, USB audio, volume curve).
