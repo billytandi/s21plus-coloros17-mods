@@ -1,0 +1,3 @@
+# GPU (non-HWC) virtual display path: satu-satunya jalur VDS yang berfungsi di port ColorOS ini.
+# enable_hwc_vds=true membuat VirtualDisplay gagal (rekaman 0 byte) karena userspace repeater Samsung tidak ada.
+debug.sf.enable_hwc_vds=false

@@ -1,0 +1,6 @@
+id=coloros_screenrecord_fix
+name=ColorOS 17 Screen Recorder High-FPS Fix
+version=v1.0
+versionCode=1
+author=SamsungS21-Dev
+description=Dynamic frame rate (VFR) untuk ColorOS Screen Recorder: 108-120 fps saat scroll (2x frame unik vs fixed 60 fps) + jaminan debug.sf.enable_hwc_vds=false agar rekaman tidak 0 byte. Tanpa mount, hanya settings + prop.

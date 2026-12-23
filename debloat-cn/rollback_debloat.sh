@@ -1,0 +1,32 @@
+# Rollback debloat CN - 2026-12-22
+# Berhasil di-disable: 29 paket
+# Jalankan sebagai root: adb shell "su -c 'sh /data/local/tmp/rollback_debloat.sh'"
+pm enable --user 0 com.heytap.quicksearchbox
+pm enable --user 0 com.coloros.assistantscreen
+pm enable --user 0 com.oplus.pantanal.ums
+pm enable --user 0 com.oplus.metis
+pm enable --user 0 com.oplus.themestore
+pm enable --user 0 com.nearme.instant.card
+pm enable --user 0 com.coloros.colordirectservice
+pm enable --user 0 com.coloros.floatassistant
+pm enable --user 0 com.coloros.bootreg
+pm enable --user 0 com.heytap.htms
+pm enable --user 0 com.heytap.mcs
+pm enable --user 0 com.heytap.openid
+pm enable --user 0 com.heytap.accessory
+pm enable --user 0 com.oplus.gleanerservice
+pm enable --user 0 com.oplus.aiunit
+pm enable --user 0 com.aiunit.aon
+pm enable --user 0 com.coloros.sceneservice
+pm enable --user 0 com.oplus.smartengine
+pm enable --user 0 com.coloros.scenemode
+pm enable --user 0 com.oplus.ota
+pm enable --user 0 com.oplus.romupdate
+pm enable --user 0 com.heytap.opluscarlink
+pm enable --user 0 com.oplus.cardigitalkey
+pm enable --user 0 com.oplus.linker
+pm enable --user 0 com.oplus.appdetail
+pm enable --user 0 com.coloros.securepay
+pm enable --user 0 com.coloros.mapcom.frame
+pm enable --user 0 com.coloros.karaoke
+pm enable --user 0 com.coloros.baseocrscanner
